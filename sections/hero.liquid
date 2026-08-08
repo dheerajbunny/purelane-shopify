@@ -1,0 +1,264 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .hero{
+    position:relative;z-index:2;min-height:100svh;display:flex;align-items:flex-end;
+    padding:{{ section.settings.padding_top }}px 0 34px;
+    background:{{ section.settings.bg_color }};
+  }
+  #shopify-section-{{ section.id }} .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(102deg,rgba(1,45,42,.68) 0%,rgba(1,45,42,.40) 30%,rgba(1,45,42,.10) 52%,transparent 66%)}
+  #shopify-section-{{ section.id }} .hero-grid{max-width:1180px;margin:0 auto;padding:0 18px;width:100%;position:relative;z-index:2;display:grid}
+  #shopify-section-{{ section.id }} .hero-copy{max-width:600px;position:relative;z-index:3}
+  #shopify-section-{{ section.id }} .d1{font-family:'Outfit',system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.018em;font-weight:800;line-height:.87;
+    color:var(--surface,#faf7fd);font-size:clamp(48px,8.6vw,112px)}
+  #shopify-section-{{ section.id }} .lime{color:{{ section.settings.accent_color }}}
+  #shopify-section-{{ section.id }} .rule{display:flex;align-items:center;gap:13px;margin:0 0 20px;max-width:270px}
+  #shopify-section-{{ section.id }} .rule i{flex:1;height:1px;background:rgba(236,230,247,.3)}
+  #shopify-section-{{ section.id }} .rule svg{width:20px;height:20px;color:{{ section.settings.accent_color }};flex:0 0 auto}
+  #shopify-section-{{ section.id }} .lede{font-size:clamp(15px,1.35vw,17.5px);color:rgba(236,230,247,.74);max-width:44ch}
+  #shopify-section-{{ section.id }} .hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  #shopify-section-{{ section.id }} .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;
+    font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:.35s ease;white-space:nowrap}
+  #shopify-section-{{ section.id }} .btn svg{width:15px;height:15px;flex:0 0 auto}
+  #shopify-section-{{ section.id }} .btn-primary{background:linear-gradient(135deg,{{ section.settings.accent_2_color }},#5d8d1c);color:#08211a;
+    box-shadow:0 12px 30px rgba(201,118,29,.34),inset 0 1px 0 rgba(255,255,255,.34)}
+  #shopify-section-{{ section.id }} .btn-primary:hover{transform:translateY(-2px)}
+  #shopify-section-{{ section.id }} .btn-ghost{background:rgba(236,230,247,.10);border:1px solid rgba(236,230,247,.30);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--surface,#faf7fd)}
+  #shopify-section-{{ section.id }} .badgestrip{display:flex;gap:8px;margin-top:24px}
+  #shopify-section-{{ section.id }} .badgestrip div{flex:1;text-align:center;padding:11px 6px;border-radius:14px;font-size:8.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:rgba(236,230,247,.74);line-height:1.3;
+    background:linear-gradient(158deg,rgba(236,230,247,.10),rgba(0,48,46,.22));border:1px solid rgba(236,230,247,.16);backdrop-filter:blur(18px)}
+  #shopify-section-{{ section.id }} .badgestrip svg{width:18px;height:18px;margin:0 auto 6px;color:{{ section.settings.accent_color }}}
+  @media(min-width:901px){#shopify-section-{{ section.id }} .badgestrip{display:none}
+    #shopify-section-{{ section.id }} .badges{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:96px;z-index:4;
+      text-align:center;background:linear-gradient(158deg,rgba(236,230,247,.10),rgba(0,48,46,.22));border:1px solid rgba(236,230,247,.16);
+      border-radius:26px;backdrop-filter:blur(18px)}
+    #shopify-section-{{ section.id }} .badge{padding:11px 4px;font-size:9.5px;font-weight:700;color:rgba(236,230,247,.74);text-transform:uppercase;letter-spacing:.06em}
+    #shopify-section-{{ section.id }} .badge+.badge{border-top:1px solid rgba(236,230,247,.14)}
+    #shopify-section-{{ section.id }} .badge .bi{display:block;margin:0 auto 6px;width:20px;height:20px;color:{{ section.settings.accent_color }}}
+    #shopify-section-{{ section.id }} .hero-grid{grid-template-columns:1fr min(50vw,560px)}
+  }
+  @media(max-width:900px){#shopify-section-{{ section.id }} .badges{display:none}}
+  #shopify-section-{{ section.id }} .hero-prod{position:relative;width:min(88vw,420px);margin:20px auto 0;z-index:2}
+  @media(min-width:901px){#shopify-section-{{ section.id }} .hero-prod{margin:0;width:100%}}
+  #shopify-section-{{ section.id }} .hstage{position:relative;width:100%;height:clamp(300px,44svh,430px)}
+  @media(min-width:901px){#shopify-section-{{ section.id }} .hstage{height:clamp(380px,74svh,680px)}}
+  #shopify-section-{{ section.id }} .hslide{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;
+    padding-right:2%;opacity:0;pointer-events:none;transition:opacity .85s ease}
+  #shopify-section-{{ section.id }} .hslide.on{opacity:1;pointer-events:auto}
+  #shopify-section-{{ section.id }} .hp{position:relative;flex:0 0 auto;opacity:0;transform:translateY(28px) scale(.94);
+    transition:opacity .8s ease,transform .8s ease;filter:drop-shadow(0 26px 40px rgba(1,22,20,.66))}
+  #shopify-section-{{ section.id }} .hp img{display:block;max-width:100%;height:100%;width:auto;object-fit:contain}
+  #shopify-section-{{ section.id }} .hslide.on .hp{opacity:1;transform:none}
+  #shopify-section-{{ section.id }} .hs-1 .hp-a{height:100%;z-index:3}
+  #shopify-section-{{ section.id }} .hs-2 .hp-a{height:80%;margin-right:-8%;z-index:1}
+  #shopify-section-{{ section.id }} .hs-2 .hp-b{height:97%;z-index:3}
+  #shopify-section-{{ section.id }} .hs-3 .hp-a{height:75%;margin-right:-8%;z-index:1;order:1}
+  #shopify-section-{{ section.id }} .hs-3 .hp-c{height:97%;z-index:3;order:2}
+  #shopify-section-{{ section.id }} .hs-3 .hp-b{height:79%;margin-left:-8%;z-index:2;order:3}
+  #shopify-section-{{ section.id }} .ptag{position:absolute;left:0;bottom:2%;z-index:6;padding:9px 12px 10px;border-radius:14px;max-width:58%;
+    opacity:0;transform:translateY(16px);transition:opacity .8s ease .5s,transform .8s ease .5s;
+    background:linear-gradient(158deg,rgba(236,230,247,.10),rgba(0,48,46,.22));border:1px solid rgba(236,230,247,.16);backdrop-filter:blur(18px)}
+  @media(min-width:901px){#shopify-section-{{ section.id }} .ptag{padding:11px 14px 12px;border-radius:16px;max-width:52%}}
+  #shopify-section-{{ section.id }} .hslide.on .ptag{opacity:1;transform:none}
+  #shopify-section-{{ section.id }} .ptag .lbl{display:block;font-size:9px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:{{ section.settings.accent_color }}}
+  #shopify-section-{{ section.id }} .ptag .val{display:flex;align-items:baseline;gap:7px;margin-top:5px}
+  #shopify-section-{{ section.id }} .ptag .val strong{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--surface,#faf7fd)}
+  @media(min-width:901px){#shopify-section-{{ section.id }} .ptag .val strong{font-size:23px}}
+  #shopify-section-{{ section.id }} .ptag .val s{font-size:12px;color:rgba(236,230,247,.52)}
+  #shopify-section-{{ section.id }} .ptag .cut{display:inline-block;margin-top:7px;font-size:8.4px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:rgba(240,160,60,.20);border:1px solid rgba(240,160,60,.38);color:{{ section.settings.accent_color }}}
+  #shopify-section-{{ section.id }} .hdots{display:flex;gap:7px;justify-content:center;align-items:center;margin-top:8px}
+  #shopify-section-{{ section.id }} .hdots button{width:6px;height:6px;padding:0;border-radius:50%;background:rgba(236,230,247,.28);transition:.4s ease;border:0}
+  #shopify-section-{{ section.id }} .hdots button[aria-current="true"]{background:{{ section.settings.accent_color }};width:20px;border-radius:999px}
+  @media(prefers-reduced-motion:reduce){#shopify-section-{{ section.id }} .hp,#shopify-section-{{ section.id }} .hslide,#shopify-section-{{ section.id }} .ptag{transition:none}}
+{%- endstyle -%}
+
+<section class="hero" data-scene="1" aria-label="{{ section.settings.heading | default: 'Hero' | strip_html }}">
+  <div class="hero-grid">
+
+    {%- if section.settings.show_side_badges -%}
+    <div class="badges" aria-label="Product promises">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'badge' -%}
+        <div class="badge" {{ block.shopify_attributes }}>
+          <span class="bi">{{ block.settings.icon }}</span>
+          <span>{{ block.settings.label }}</span>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">
+        {{ section.settings.heading_line_1 }}<br>
+        {{ section.settings.heading_line_2 }}<br>
+        <span class="lime">{{ section.settings.heading_highlight }}</span>
+      </h1>
+      <div class="rule">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+        <i></i>
+      </div>
+      <p class="lede">{{ section.settings.subheading }}</p>
+      <div class="hero-cta">
+        {%- if section.settings.primary_link != blank -%}
+        <a class="btn btn-primary" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+        </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_link != blank -%}
+        <a class="btn btn-ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <div class="badgestrip">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'badge' -%}
+          <div {{ block.shopify_attributes }}>
+            {{ block.settings.icon }}
+            {{ block.settings.label }}
+          </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="hero-prod">
+      <div class="hstage" id="hstage-{{ section.id }}">
+        {%- assign slide_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_slide' -%}
+            {%- assign slide_index = slide_index | plus: 1 -%}
+            {%- assign p1 = block.settings.product_1 -%}
+            {%- assign p2 = block.settings.product_2 -%}
+            {%- assign p3 = block.settings.product_3 -%}
+            {%- assign n_products = 1 -%}
+            {%- if p2 != blank -%}{%- assign n_products = 2 -%}{%- endif -%}
+            {%- if p3 != blank -%}{%- assign n_products = 3 -%}{%- endif -%}
+            {%- assign loading_mode = 'lazy' -%}
+            {%- if slide_index == 1 -%}{%- assign loading_mode = 'eager' -%}{%- endif -%}
+            <div class="hslide hs-{{ n_products }}{% if slide_index == 1 %} on{% endif %}" data-n="{{ slide_index }}" {{ block.shopify_attributes }}>
+              {%- if p1 != blank -%}
+                <span class="hp hp-a">{{ p1.featured_image | image_url: width: 600 | image_tag: loading: loading_mode, alt: p1.featured_image.alt | default: p1.title }}</span>
+              {%- endif -%}
+              {%- if p2 != blank -%}
+                <span class="hp hp-b">{{ p2.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p2.featured_image.alt | default: p2.title }}</span>
+              {%- endif -%}
+              {%- if p3 != blank -%}
+                <span class="hp hp-c">{{ p3.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p3.featured_image.alt | default: p3.title }}</span>
+              {%- endif -%}
+              <div class="ptag">
+                <span class="lbl">{{ block.settings.tag_label }}</span>
+                <span class="val">
+                  <strong>{{ block.settings.tag_price | default: p1.price | money }}</strong>
+                  {%- if block.settings.tag_compare_price != blank -%}
+                    <s>{{ block.settings.tag_compare_price }}</s>
+                  {%- elsif p1.compare_at_price > p1.price -%}
+                    <s>{{ p1.compare_at_price | money }}</s>
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.tag_badge != blank -%}<span class="cut">{{ block.settings.tag_badge }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="hdots" id="hdots-{{ section.id }}" role="tablist" aria-label="Choose bundle size">
+        {%- assign dot_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_slide' -%}
+            {%- assign dot_index = dot_index | plus: 1 -%}
+            <button type="button" role="tab" aria-current="{% if dot_index == 1 %}true{% else %}false{% endif %}" aria-label="Show slide {{ dot_index }}"></button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var stage = document.getElementById('hstage-{{ section.id }}');
+  if (!stage) return;
+  var slides = [].slice.call(stage.querySelectorAll('.hslide'));
+  var dots = [].slice.call(document.querySelectorAll('#hdots-{{ section.id }} button'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, timer = null;
+  function go(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function(s, idx){ s.classList.toggle('on', idx === i); });
+    dots.forEach(function(d, idx){ d.setAttribute('aria-current', idx === i ? 'true' : 'false'); });
+  }
+  function play(){ if (!timer && !reduce && slides.length > 1) timer = setInterval(function(){ go(i+1); }, 3800); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function(d, idx){ d.addEventListener('click', function(){ stop(); go(idx); play(); }); });
+  stage.addEventListener('mouseenter', stop);
+  stage.addEventListener('mouseleave', play);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? play() : stop(); }); }, { threshold: 0.2 }).observe(stage);
+  } else { play(); }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Clean" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "That" },
+    { "type": "text", "id": "heading_highlight", "label": "Heading highlight (accent colour)", "default": "Lasts" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Shop now" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "How it works" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "checkbox", "id": "show_side_badges", "label": "Show desktop side badge rail", "default": true },
+    { "type": "range", "id": "padding_top", "min": 80, "max": 200, "step": 2, "label": "Top padding (px)", "default": 150 },
+    { "type": "color", "id": "bg_color", "label": "Fallback background", "default": "#17102b" },
+    { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#f0a03c" },
+    { "type": "color", "id": "accent_2_color", "label": "Primary button colour", "default": "#c9761d" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "settings": [
+        { "type": "html", "id": "icon", "label": "Icon (SVG markup)", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z\"/></svg>" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Plant powered" }
+      ]
+    },
+    {
+      "type": "product_slide",
+      "name": "Bundle slide",
+      "settings": [
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "product", "id": "product_2", "label": "Product 2 (optional \u2014 leave blank for single-product slide)" },
+        { "type": "product", "id": "product_3", "label": "Product 3 (optional)" },
+        { "type": "text", "id": "tag_label", "label": "Price tag label", "default": "Single bottle" },
+        { "type": "text", "id": "tag_price", "label": "Price override (optional, else uses Product 1 price)" },
+        { "type": "text", "id": "tag_compare_price", "label": "Compare-at price override (optional)" },
+        { "type": "text", "id": "tag_badge", "label": "Badge text", "default": "33% off" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "label": "Plant powered" } },
+        { "type": "badge", "settings": { "label": "Safe for kids & pets" } },
+        { "type": "badge", "settings": { "label": "Zero harsh chemicals" } },
+        { "type": "product_slide", "settings": { "tag_label": "Single bottle" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

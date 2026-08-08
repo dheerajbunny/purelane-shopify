@@ -1,0 +1,47 @@
+{%- comment -%}
+  Renders one product card. Expects `card_product` (product object).
+  Handles: sold out, missing image, long titles (per assignment's edge-case seeding).
+{%- endcomment -%}
+{%- liquid
+  assign card_product = card_product
+  assign on_sale = false
+  if card_product.compare_at_price > card_product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="glass card">
+  <a href="{{ card_product.url }}" class="shot-link">
+    <div class="shot">
+      {%- if card_product.available == false -%}
+        <span class="pill pill-sold">Sold out</span>
+      {%- elsif on_sale -%}
+        <span class="pill">Best seller</span>
+      {%- endif -%}
+      {%- if card_product.featured_image != blank -%}
+        {{ card_product.featured_image | image_url: width: 500 | image_tag:
+          loading: 'lazy',
+          widths: '250, 500',
+          alt: card_product.featured_image.alt | default: card_product.title,
+          class: 'pimg'
+        }}
+      {%- else -%}
+        <div class="pimg pimg-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 5-6 4 5"/></svg>
+        </div>
+      {%- endif -%}
+    </div>
+  </a>
+  <div class="card-body">
+    <h3 class="card-title"><a href="{{ card_product.url }}">{{ card_product.title }}</a></h3>
+    <div class="card-price">
+      <strong>{{ card_product.price | money }}</strong>
+      {%- if on_sale -%}<s>{{ card_product.compare_at_price | money }}</s>{%- endif -%}
+    </div>
+    {%- form 'product', card_product -%}
+      <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="btn btn-ghost btn-sm" {% if card_product.available == false %}disabled{% endif %}>
+        {%- if card_product.available == false -%}Sold out{%- else -%}Add to cart{%- endif -%}
+      </button>
+    {%- endform -%}
+  </div>
+</article>

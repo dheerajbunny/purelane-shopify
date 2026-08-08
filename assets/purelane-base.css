@@ -1,0 +1,19 @@
+/* Purelane shared design tokens — loaded once per page via each section's asset_url include (Shopify de-dupes repeated asset tags automatically). */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --surface:#faf7fd;
+  --ink:#17102b;
+}
+
+.purelane-scope :focus-visible{outline:2px solid #f0a03c;outline-offset:3px;border-radius:6px}
+
+/* Scroll-reveal utility, shared across sections. Add class="rv" to an element;
+   this script (see purelane-reveal.js in theme.liquid) toggles "in" via IntersectionObserver. */
+.rv{opacity:0;transform:translateY(30px);filter:blur(7px);transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1),filter .95s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv-d1{transition-delay:.09s}.rv-d2{transition-delay:.18s}.rv-d3{transition-delay:.27s}.rv-d4{transition-delay:.36s}
+
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;filter:none;transition:none}
+}

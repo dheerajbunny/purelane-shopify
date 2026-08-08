@@ -1,0 +1,88 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .sec{padding:34px 0}
+  #shopify-section-{{ section.id }} .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  #shopify-section-{{ section.id }} .panel-head{text-align:center;margin-bottom:26px}
+  #shopify-section-{{ section.id }} .kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(236,230,247,.52)}
+  #shopify-section-{{ section.id }} .d2{font-family:'Outfit',sans-serif;font-size:clamp(30px,4.6vw,54px);line-height:.94;font-weight:800;
+    text-transform:uppercase;letter-spacing:-.018em;color:var(--surface,#faf7fd);margin-top:12px}
+  #shopify-section-{{ section.id }} .rule{display:flex;align-items:center;gap:13px;margin:14px auto 0;max-width:240px;justify-content:center}
+  #shopify-section-{{ section.id }} .rule i{flex:1;height:1px;background:rgba(236,230,247,.24)}
+  #shopify-section-{{ section.id }} .rule svg{width:20px;height:20px;color:{{ section.settings.accent_color }}}
+  #shopify-section-{{ section.id }} .shelf{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:640px){#shopify-section-{{ section.id }} .shelf{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:860px){#shopify-section-{{ section.id }} .shelf{grid-template-columns:repeat(4,1fr)}}
+  #shopify-section-{{ section.id }} .card{padding:16px;display:flex;flex-direction:column;transition:.4s ease;
+    background:linear-gradient(158deg,rgba(236,230,247,.15),rgba(75,58,143,.20) 58%,rgba(23,16,43,.28));
+    border:1px solid rgba(236,230,247,.22);border-radius:26px;backdrop-filter:blur(24px) saturate(150%)}
+  #shopify-section-{{ section.id }} .card:hover{transform:translateY(-4px)}
+  #shopify-section-{{ section.id }} .shot{height:150px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;
+    position:relative;overflow:hidden;background:rgba(255,255,255,.06)}
+  #shopify-section-{{ section.id }} .pimg{max-height:132px;width:auto;margin:0 auto}
+  #shopify-section-{{ section.id }} .pimg-placeholder{width:56px;height:56px;color:rgba(236,230,247,.3)}
+  #shopify-section-{{ section.id }} .pill{position:absolute;top:9px;left:9px;font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+    padding:4px 8px;border-radius:999px;background:rgba(240,160,60,.9);color:#3a2405}
+  #shopify-section-{{ section.id }} .pill-sold{background:rgba(236,230,247,.85);color:#241a3d}
+  #shopify-section-{{ section.id }} .card-title{font-size:13.5px;font-weight:600;color:var(--surface,#faf7fd);margin-bottom:6px;line-height:1.3;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #shopify-section-{{ section.id }} .card-title a{color:inherit;text-decoration:none}
+  #shopify-section-{{ section.id }} .card-price{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;font-family:'Outfit',sans-serif}
+  #shopify-section-{{ section.id }} .card-price strong{font-size:16px;font-weight:800;color:var(--surface,#faf7fd)}
+  #shopify-section-{{ section.id }} .card-price s{font-size:11px;color:rgba(236,230,247,.44)}
+  #shopify-section-{{ section.id }} .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 18px;
+    border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;width:100%;border:0;cursor:pointer}
+  #shopify-section-{{ section.id }} .btn-ghost{background:rgba(236,230,247,.10);border:1px solid rgba(236,230,247,.30);color:var(--surface,#faf7fd)}
+  #shopify-section-{{ section.id }} .btn-ghost:disabled{opacity:.45;cursor:not-allowed}
+  #shopify-section-{{ section.id }} .viewall{display:flex;justify-content:center;margin-top:22px}
+{%- endstyle -%}
+
+<section class="sec" id="shop" data-scene="3">
+  <div class="wrap">
+    <div class="panel-head">
+      <span class="kicker">{{ section.settings.kicker }}</span>
+      <h2 class="d2">{{ section.settings.heading }}</h2>
+      <div class="rule"><i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+      <i></i></div>
+    </div>
+
+    <div class="shelf">
+      {%- if section.settings.collection != blank -%}
+        {%- for card_product in section.settings.collection.products limit: section.settings.product_limit -%}
+          {%- render 'purelane-product-card', card_product: card_product -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Editor placeholder / fallback so section never renders empty {%- endcomment -%}
+        {%- for i in (1..8) -%}
+          <div class="card">
+            <div class="shot"><div class="pimg-placeholder">Select a collection</div></div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.collection != blank and section.settings.show_view_all -%}
+    <div class="viewall">
+      <a href="{{ section.settings.collection.url }}" class="btn btn-ghost" style="width:auto;padding:0 24px">View all</a>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop / product grid",
+  "tag": "section",
+  "class": "section-shop",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Bestsellers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by 30,000 homes" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "min": 4, "max": 24, "step": 4, "label": "Products to show", "default": 8 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' button", "default": true },
+    { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#f0a03c" }
+  ],
+  "presets": [{ "name": "Shop / product grid" }]
+}
+{% endschema %}

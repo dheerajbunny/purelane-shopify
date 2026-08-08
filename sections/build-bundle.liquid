@@ -1,0 +1,116 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .sec{padding:34px 0}
+  #shopify-section-{{ section.id }} .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  #shopify-section-{{ section.id }} .intro{padding:clamp(26px,3.4vw,40px);margin-bottom:16px;text-align:center;border-radius:26px;
+    background:linear-gradient(158deg,rgba(236,230,247,.15),rgba(75,58,143,.20) 58%,rgba(23,16,43,.28));border:1px solid rgba(236,230,247,.22);
+    backdrop-filter:blur(24px) saturate(150%)}
+  #shopify-section-{{ section.id }} .kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(236,230,247,.52)}
+  #shopify-section-{{ section.id }} .d2{font-family:'Outfit',sans-serif;font-size:clamp(30px,4.6vw,54px);line-height:.94;font-weight:800;
+    text-transform:uppercase;letter-spacing:-.018em;color:var(--surface,#faf7fd);margin-top:12px}
+  #shopify-section-{{ section.id }} .lede{font-size:15px;color:rgba(236,230,247,.74);max-width:44ch;margin:14px auto 0}
+  #shopify-section-{{ section.id }} .tiers{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:760px){#shopify-section-{{ section.id }} .tiers{grid-template-columns:repeat(3,1fr)}}
+  #shopify-section-{{ section.id }} .tier{padding:24px 22px;text-align:center;border-radius:26px;transition:.4s ease;position:relative;
+    background:linear-gradient(158deg,rgba(236,230,247,.15),rgba(75,58,143,.20) 58%,rgba(23,16,43,.28));border:1px solid rgba(236,230,247,.22);
+    backdrop-filter:blur(24px) saturate(150%)}
+  #shopify-section-{{ section.id }} .tier.best{border-color:{{ section.settings.accent_color }};transform:scale(1.02)}
+  #shopify-section-{{ section.id }} .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;background:rgba(236,230,247,.12);color:rgba(236,230,247,.7);margin-bottom:14px}
+  #shopify-section-{{ section.id }} .tier.best .tag{background:{{ section.settings.accent_color }};color:#3a2405}
+  #shopify-section-{{ section.id }} .tierpix{display:flex;justify-content:center;align-items:flex-end;gap:2px;min-height:80px;margin-bottom:10px}
+  #shopify-section-{{ section.id }} .tierpix img{max-height:76px;width:auto;object-fit:contain}
+  #shopify-section-{{ section.id }} .qty{font-family:'Outfit',sans-serif;font-size:34px;font-weight:800;color:var(--surface,#faf7fd);margin-bottom:2px}
+  #shopify-section-{{ section.id }} .qty small{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,230,247,.44)}
+  #shopify-section-{{ section.id }} .price{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:var(--surface,#faf7fd);margin:10px 0 2px}
+  #shopify-section-{{ section.id }} .price s{font-size:13px;font-weight:400;color:rgba(236,230,247,.4);margin-left:6px}
+  #shopify-section-{{ section.id }} .perprod{font-size:12px;color:rgba(236,230,247,.5);margin-bottom:16px}
+  #shopify-section-{{ section.id }} .tier ul{list-style:none;text-align:left;margin-bottom:20px}
+  #shopify-section-{{ section.id }} .tier li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:rgba(236,230,247,.7);padding:5px 0}
+  #shopify-section-{{ section.id }} .tier li svg{width:16px;height:16px;flex:0 0 auto;color:{{ section.settings.accent_color }};margin-top:1px}
+  #shopify-section-{{ section.id }} .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;width:100%;justify-content:center}
+  #shopify-section-{{ section.id }} .btn-primary{background:linear-gradient(135deg,{{ section.settings.accent_2_color }},#5d8d1c);color:#08211a}
+  #shopify-section-{{ section.id }} .btn-ghost{background:rgba(236,230,247,.10);border:1px solid rgba(236,230,247,.30);color:var(--surface,#faf7fd)}
+{%- endstyle -%}
+
+<section class="sec" id="bundles" data-scene="3">
+  <div class="wrap">
+    <div class="intro">
+      <span class="kicker">{{ section.settings.kicker }}</span>
+      <h2 class="d2">{{ section.settings.heading }}</h2>
+      <p class="lede">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="tiers">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'tier' -%}
+        <article class="tier{% if block.settings.featured %} best{% endif %}" {{ block.shopify_attributes }}>
+          <span class="tag">{{ block.settings.tag }}</span>
+          <div class="tierpix" aria-hidden="true">
+            {%- for p in block.settings.products -%}
+              {%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="qty">{{ block.settings.qty }}<small>Products</small></div>
+          <div class="price">{{ block.settings.price }} <s>{{ block.settings.compare_price }}</s></div>
+          <p class="perprod">{{ block.settings.per_product_note }}</p>
+          <ul>
+            {%- assign bullets = block.settings.bullets | newline_to_br | split: '<br />' -%}
+            {%- for bullet in bullets -%}
+              {%- assign trimmed = bullet | strip -%}
+              {%- if trimmed != blank -%}
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                {{ trimmed }}
+              </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <a class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.cta_link | default: '#shop' }}">
+            {{ block.settings.cta_label }}
+          </a>
+        </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Build your bundle",
+  "tag": "section",
+  "class": "section-bundles",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Build your bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One box. Every room." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Mix and match across kitchen, laundry, home and skin." },
+    { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#f0a03c" },
+    { "type": "color", "id": "accent_2_color", "label": "Primary button colour", "default": "#c9761d" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Bundle tier",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Starter" },
+        { "type": "checkbox", "id": "featured", "label": "Highlight as most popular", "default": false },
+        { "type": "product_list", "id": "products", "label": "Products to show as icons", "limit": 5 },
+        { "type": "text", "id": "qty", "label": "Product count", "default": "2" },
+        { "type": "text", "id": "price", "label": "Price", "default": "\u20b9349" },
+        { "type": "text", "id": "compare_price", "label": "Compare-at price", "default": "\u20b9598" },
+        { "type": "text", "id": "per_product_note", "label": "Per-product note", "default": "Flat \u20b9174 per product" },
+        { "type": "textarea", "id": "bullets", "label": "Feature bullets (one per line)", "default": "Pick any two products\nFree shipping across India" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build this box" },
+        { "type": "url", "id": "cta_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    { "name": "Build your bundle", "blocks": [{ "type": "tier" }, { "type": "tier", "settings": { "tag": "Most popular", "featured": true } }, { "type": "tier", "settings": { "tag": "Whole home" } }] }
+  ]
+}
+{% endschema %}
